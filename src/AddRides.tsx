@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { FiUser, FiMapPin, FiCalendar, FiClock, FiGlobe } from "react-icons/fi";
+import { FiUser, FiMapPin, FiCalendar, FiClock, FiGlobe, FiSend } from "react-icons/fi";
 
 interface RideRequest {
   name: string;
@@ -15,7 +15,7 @@ const AddRide: React.FC = () => {
     location: "",
     pickupDate: "",
     pickupTime: "",
-    timezone: "Africa/Kigali",
+    timezone: "Kimironko",
   });
 
   const [success, setSuccess] = useState(false);
@@ -32,15 +32,13 @@ const AddRide: React.FC = () => {
     }));
   }, []);
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
-  ) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Ride Request Submitted:", formData);
+    console.log("🚗 Ride Request Submitted:", formData);
     setSuccess(true);
 
     setFormData({
@@ -48,26 +46,25 @@ const AddRide: React.FC = () => {
       location: "",
       pickupDate: "",
       pickupTime: "",
-      timezone: "Africa/Kigali",
+      timezone: "Kimironko",
     });
 
     setTimeout(() => setSuccess(false), 3000);
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gradient-to-b from-blue-50 to-white p-4">
-      <div className="bg-white shadow-2xl rounded-3xl p-8 w-full max-w-lg">
-        <h2 className="text-4xl font-bold text-center text-gray-800 mb-6">
-          Request a Car Pickup
-        </h2>
+    <div className="flex items-center justify-center min-h-screen bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 px-4">
+      <div className="bg-white shadow-2xl rounded-3xl p-8 w-full max-w-lg transform transition-all duration-500 hover:scale-[1.02]">
+        <h2 className="text-3xl font-bold text-center text-gray-800 mb-6">🚘 Request a Car Pickup</h2>
 
         {success && (
-          <p className="text-green-600 text-center font-medium mb-4 animate-pulse">
-            Ride request submitted successfully!
-          </p>
+          <div className="bg-green-100 border border-green-400 text-green-700 px-4 py-2 rounded-xl text-center font-medium mb-4 animate-pulse">
+            ✅ Ride request submitted successfully!
+          </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-5">
+          {/* Name Field */}
           <div className="relative">
             <FiUser className="absolute left-3 top-3 text-gray-400" />
             <input
@@ -77,10 +74,11 @@ const AddRide: React.FC = () => {
               value={formData.name}
               onChange={handleChange}
               required
-              className="w-full border border-gray-300 rounded-xl px-10 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
+              className="w-full border border-gray-300 rounded-xl px-10 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
             />
           </div>
 
+          {/* Location Field */}
           <div className="relative">
             <FiMapPin className="absolute left-3 top-3 text-gray-400" />
             <input
@@ -90,10 +88,11 @@ const AddRide: React.FC = () => {
               value={formData.location}
               onChange={handleChange}
               required
-              className="w-full border border-gray-300 rounded-xl px-10 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
+              className="w-full border border-gray-300 rounded-xl px-10 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
             />
           </div>
 
+          {/* Date and Time Fields */}
           <div className="flex flex-col sm:flex-row sm:space-x-3 space-y-3 sm:space-y-0">
             <div className="relative flex-1">
               <FiCalendar className="absolute left-3 top-3 text-gray-400" />
@@ -103,7 +102,7 @@ const AddRide: React.FC = () => {
                 value={formData.pickupDate}
                 onChange={handleChange}
                 required
-                className="w-full border border-gray-300 rounded-xl px-10 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
+                className="w-full border border-gray-300 rounded-xl px-10 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
               />
             </div>
 
@@ -115,11 +114,12 @@ const AddRide: React.FC = () => {
                 value={formData.pickupTime}
                 onChange={handleChange}
                 required
-                className="w-full border border-gray-300 rounded-xl px-10 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
+                className="w-full border border-gray-300 rounded-xl px-10 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
               />
             </div>
           </div>
 
+          {/* Timezone Dropdown */}
           <div className="relative">
             <FiGlobe className="absolute left-3 top-3 text-gray-400" />
             <select
@@ -127,23 +127,24 @@ const AddRide: React.FC = () => {
               value={formData.timezone}
               onChange={handleChange}
               required
-              className="w-full border border-gray-300 rounded-xl px-10 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
+              className="w-full border border-gray-300 rounded-xl px-10 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition bg-white"
             >
-              <option value="">-- Select Time Zone --</option>
-              <option value="Africa/Kigali">Africa/Kigali (GMT+2)</option>
-              <option value="Africa/Nairobi">Africa/Nairobi (GMT+3)</option>
-              <option value="Europe/London">Europe/London (GMT+1)</option>
-              <option value="America/New_York">America/New_York (GMT-4)</option>
-              <option value="Asia/Dubai">Asia/Dubai (GMT+4)</option>
-              <option value="Asia/Tokyo">Asia/Tokyo (GMT+9)</option>
+              <option value="">-- Select Pickup Zone --</option>
+              <option value="Kimironko">Kimironko</option>
+              <option value="Kimisagara">Kimisagara</option>
+              <option value="Remera">Remera</option>
+              <option value="Nyamirambo">Nyamirambo</option>
+              <option value="Kacyiru">Kacyiru</option>
+              <option value="Gikondo">Gikondo</option>
             </select>
           </div>
 
+          {/* Submit Button */}
           <button
             type="submit"
-            className="w-full flex items-center justify-center gap-2 bg-blue-600 text-white py-3 rounded-xl font-semibold hover:bg-blue-700 transition transform hover:-translate-y-0.5 shadow-lg"
+            className="w-full flex items-center justify-center gap-2 bg-indigo-600 text-white py-3 rounded-xl font-semibold hover:bg-indigo-700 transition transform hover:-translate-y-0.5 shadow-lg"
           >
-            <FiMapPin /> Request Ride
+            <FiSend className="text-lg" /> Request Ride
           </button>
         </form>
       </div>
